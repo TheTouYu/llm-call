@@ -1,0 +1,140 @@
+{
+  "page2": {
+    "_args": {
+      "model": "bytedance-seed/seed-1.6-flash",
+      "use_system_prompt_content": "你是OCR结构化抽取助手，优先基于图像内容准确抽取字段。",
+      "use_prompt_content": true,
+      "prompt": "请做高保真OCR并抽取关键字段。按系统提供的response_format约束返回结果。",
+      "prefer_free_fallback": false,
+      "use_pdf_mode": "merge",
+      "use_pdf_pages": [
+        0,
+        1,
+        2
+      ],
+      "max_tokens": 600,
+      "temperature": 0.0
+    },
+    "response_format": {
+      "甲方名称": "",
+      "甲方地址": "",
+      "甲方性质": "",
+      "甲方法定代表人": "",
+      "编号": "",
+      "乙方姓名": "",
+      "乙方性别": "",
+      "乙方出生年月": "",
+      "乙方电话": "",
+      "乙方家庭住址": "",
+      "乙方现居住地": "",
+      "乙方身份证号码": "",
+      "签订日期": "",
+      "合同类型": "",
+      "合同期限": "",
+      "试用期": "",
+      "工作岗位": ""
+    }
+  },
+  "page1": {
+    "_args": {
+      "model": "qwen/qwen3-vl-30b-a3b-instruct",
+      "use_system_prompt_content": "你是OCR结构化抽取助手，优先基于图像内容准确抽取字段。",
+      "use_prompt_content": true,
+      "prompt": "请做高保真OCR并抽取关键字段。按系统提供的response_format约束返回结果。",
+      "temperature": 0.0,
+      "max_tokens": 500,
+      "use_pdf_pages": [
+        0,
+        1,
+        2
+      ],
+      "use_pdf_mode": "merge",
+      "prefer_free_fallback": false
+    },
+    "response_format": {
+      "甲方名称": "",
+      "甲方地址": "",
+      "甲方性质": "",
+      "甲方法定代表人": "",
+      "编号": "",
+      "乙方姓名": "",
+      "乙方性别": "",
+      "乙方出生年月": "",
+      "乙方电话": "",
+      "乙方家庭住址": "",
+      "乙方现居住地": "",
+      "乙方身份证号码": "",
+      "签订日期": "",
+      "合同类型": "",
+      "合同期限": "",
+      "试用期": "",
+      "工作岗位": ""
+    }
+  },
+  "default": {
+    "_args": {
+      "model": "qwen/qwen3-vl-30b-a3b-instruct",
+      "use_system_prompt_content": "你是OCR结构化抽取助手，优先基于图像内容准确抽取字段。",
+      "use_prompt_content": true,
+      "prompt": "读取图像文本并返回结构化数据",
+      "temperature": 0.0,
+      "max_tokens": 2000,
+      "use_pdf_pages": [
+        0,
+        1,
+        2
+      ],
+      "use_pdf_mode": "merge",
+      "final_llm_structuring": {
+        "enabled": false,
+        "model": "bytedance-seed/seed-1.6-flash",
+        "prompt": "你将收到OCR模型的识别结果，请基于输入内容提取并补全业务字段。优先从文本证据中填写，只有缺失时才填null。",
+        "on_failure": "fail_task"
+      },
+      "prefer_free_fallback": false
+    }
+  },
+  "Invoice_Route_Demo": {
+    "_args": {
+      "model": "bytedance-seed/seed-1.6-flash",
+      "prefer_free_fallback": false,
+      "use_pdf_mode": "route",
+      "use_pdf_pages": [
+        0,
+        1,
+        2
+      ],
+      "final_llm_structuring": {
+        "enabled": false,
+        "model": "bytedance-seed/seed-1.6-flash",
+        "prompt": "你将收到按页面分组的OCR结果（如 page_1/page_2）。请综合全部页面信息抽取最终字段，尽量给出非null值，无法确认才填null。",
+        "on_failure": "fail_task"
+      },
+      "route_rules": [
+        {
+          "pages": [
+            0,
+            1,
+            2
+          ],
+          "config": "default",
+          "output_key": "default"
+        },
+        {
+          "pages": [
+            0
+          ],
+          "config": "page1",
+          "output_key": "page_1"
+        },
+        {
+          "pages": [
+            1
+          ],
+          "config": "page2",
+          "output_key": "page_2"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.git
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+tmp/uploads
+tests
+doc
+Agent开发生成提示词.md
