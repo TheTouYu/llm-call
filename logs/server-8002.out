@@ -1,0 +1,16 @@
+INFO:     Started server process [295637]
+INFO:     Waiting for application startup.
+{"timestamp": "2026-02-14T17:31:59.997572+00:00", "level": "info", "logger": "alembic.runtime.migration", "message": "Context impl SQLiteImpl."}
+{"timestamp": "2026-02-14T17:31:59.997672+00:00", "level": "info", "logger": "alembic.runtime.migration", "message": "Will assume non-transactional DDL."}
+{"timestamp": "2026-02-14T17:31:59.999765+00:00", "level": "info", "logger": "app.request", "event": "app.startup.logging_ready", "log_level": "INFO"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+{"timestamp": "2026-02-14T17:32:01.284634+00:00", "level": "info", "logger": "app.request", "event": "request.completed", "method": "GET", "path": "/health", "query": "", "status_code": 200, "duration_ms": 2, "request_headers": {"host": "localhost:8002", "user-agent": "curl/7.81.0", "accept": "*/*"}, "trace_id": "477ef81d-9de0-4be0-a44d-52125f626f39"}
+INFO:     127.0.0.1:42524 - "GET /health HTTP/1.1" 200 OK
+{"timestamp": "2026-02-14T17:33:59.769705+00:00", "level": "info", "logger": "app.task", "event": "task.started", "task_id": "dff31f69-4ea9-47b4-a80f-42d67a85d579", "file_name": "《劳动合同》 (3).pdf", "config_name": "page1", "trace_id": "dc81d04a-fb6a-44fc-a257-56a500205ce4"}
+{"timestamp": "2026-02-14T17:34:00.045388+00:00", "level": "info", "logger": "app.model", "event": "model.invoke.attempt", "config_name": "page1", "model": "qwen/qwen3-vl-30b-a3b-instruct", "has_images": true, "candidate_count": 1, "prompt_chars": 44, "response_format_keys": null, "trace_id": "dc81d04a-fb6a-44fc-a257-56a500205ce4", "task_id": "dff31f69-4ea9-47b4-a80f-42d67a85d579"}
+{"timestamp": "2026-02-14T17:34:04.850418+00:00", "level": "info", "logger": "httpx", "message": "HTTP Request: POST https://openrouter.ai/api/v1/chat/completions \"HTTP/1.1 200 OK\""}
+{"timestamp": "2026-02-14T17:34:07.170933+00:00", "level": "info", "logger": "app.model", "event": "model.invoke.success", "config_name": "page1", "model": "qwen/qwen3-vl-30b-a3b-instruct", "has_images": true, "content_chars": 452, "usage": {"prompt_tokens": 2457, "completion_tokens": 205}, "trace_id": "dc81d04a-fb6a-44fc-a257-56a500205ce4", "task_id": "dff31f69-4ea9-47b4-a80f-42d67a85d579"}
+{"timestamp": "2026-02-14T17:34:07.181586+00:00", "level": "info", "logger": "app.task", "event": "task.success", "task_id": "dff31f69-4ea9-47b4-a80f-42d67a85d579", "cost_ms": 7401, "config_name": "page1", "trace_id": "dc81d04a-fb6a-44fc-a257-56a500205ce4"}
+{"timestamp": "2026-02-14T17:34:07.182237+00:00", "level": "info", "logger": "app.request", "event": "request.completed", "method": "POST", "path": "/api/v1/process", "query": "", "status_code": 200, "duration_ms": 7428, "request_headers": {"host": "60.204.217.212", "x-real-ip": "222.244.160.17", "x-forwarded-for": "222.244.160.17", "content-length": "222379", "x-trace-id": "dc81d04a-fb6a-44fc-a257-56a500205ce4", "x-api-key": "***", "user-agent": "Apifox/1.0.0 (https://apifox.com)", "accept": "*/*", "accept-encoding": "gzip, deflate, br", "content-type": "multipart/form-data; boundary=--------------------------587573203663902781381289"}, "trace_id": "dc81d04a-fb6a-44fc-a257-56a500205ce4"}
+INFO:     222.244.160.17:0 - "POST /api/v1/process HTTP/1.1" 200 OK
