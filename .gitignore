@@ -4,5 +4,4 @@ __pycache__/
 *.pyc
 tmp/
 voxtral.c
-alembic.ini
 llm-call-llm-call.tar
